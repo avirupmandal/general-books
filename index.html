@@ -1,406 +1,485 @@
-<script src="http://www.google.com/jsapi" type="text/javascript"></script> 
-<script type="text/javascript">google.load("jquery", "1.3.2");</script>
-
-<style type="text/css">
-	body {
-		font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif; 
-		font-weight:300;
-		font-size:18px;
-		margin-left: auto;
-		margin-right: auto;
-		width: 1100px;
-	}
-	
-	h1 {
-		font-size:32px;
-		font-weight:300;
-	}
-	
-	.disclaimerbox {
-		background-color: #eee;		
-		border: 1px solid #eeeeee;
-		border-radius: 10px ;
-		-moz-border-radius: 10px ;
-		-webkit-border-radius: 10px ;
-		padding: 20px;
-	}
-
-	video.header-vid {
-		height: 140px;
-		border: 1px solid black;
-		border-radius: 10px ;
-		-moz-border-radius: 10px ;
-		-webkit-border-radius: 10px ;
-	}
-	
-	img.header-img {
-		height: 140px;
-		border: 1px solid black;
-		border-radius: 10px ;
-		-moz-border-radius: 10px ;
-		-webkit-border-radius: 10px ;
-	}
-	
-	img.rounded {
-		border: 1px solid #eeeeee;
-		border-radius: 10px ;
-		-moz-border-radius: 10px ;
-		-webkit-border-radius: 10px ;
-	}
-	
-	a:link,a:visited
-	{
-		color: #1367a7;
-		text-decoration: none;
-	}
-	a:hover {
-		color: #208799;
-	}
-	
-	td.dl-link {
-		height: 160px;
-		text-align: center;
-		font-size: 22px;
-	}
-	
-	.layered-paper-big { /* modified from: http://css-tricks.com/snippets/css/layered-paper/ */
-		box-shadow:
-		0px 0px 1px 1px rgba(0,0,0,0.35), /* The top layer shadow */
-		5px 5px 0 0px #fff, /* The second layer */
-		5px 5px 1px 1px rgba(0,0,0,0.35), /* The second layer shadow */
-		10px 10px 0 0px #fff, /* The third layer */
-		10px 10px 1px 1px rgba(0,0,0,0.35), /* The third layer shadow */
-		15px 15px 0 0px #fff, /* The fourth layer */
-		15px 15px 1px 1px rgba(0,0,0,0.35), /* The fourth layer shadow */
-		20px 20px 0 0px #fff, /* The fifth layer */
-		20px 20px 1px 1px rgba(0,0,0,0.35), /* The fifth layer shadow */
-		25px 25px 0 0px #fff, /* The fifth layer */
-		25px 25px 1px 1px rgba(0,0,0,0.35); /* The fifth layer shadow */
-		margin-left: 10px;
-		margin-right: 45px;
-	}
-
-	.paper-big { /* modified from: http://css-tricks.com/snippets/css/layered-paper/ */
-		box-shadow:
-		0px 0px 1px 1px rgba(0,0,0,0.35); /* The top layer shadow */
-
-		margin-left: 10px;
-		margin-right: 45px;
-	}
-
-
-	.layered-paper { /* modified from: http://css-tricks.com/snippets/css/layered-paper/ */
-		box-shadow:
-		0px 0px 1px 1px rgba(0,0,0,0.35), /* The top layer shadow */
-		5px 5px 0 0px #fff, /* The second layer */
-		5px 5px 1px 1px rgba(0,0,0,0.35), /* The second layer shadow */
-		10px 10px 0 0px #fff, /* The third layer */
-		10px 10px 1px 1px rgba(0,0,0,0.35); /* The third layer shadow */
-		margin-top: 5px;
-		margin-left: 10px;
-		margin-right: 30px;
-		margin-bottom: 5px;
-	}
-	
-	.vert-cent {
-		position: relative;
-		top: 50%;
-		transform: translateY(-50%);
-	}
-	
-	hr
-	{
-		border: 0;
-		height: 1px;
-		background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
-	}
-</style>
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Avirup's Bookshelves: Fiction & Non-Fiction </title>
-	<meta property="og:image" content="Path to my teaser.png"/>
-	<meta property="og:title" content="General Books." />
-	<meta property="og:description" content="General Books." />
-	
+	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Avirup's Bookshelves: Fiction &amp; Non-Fiction</title>
+	<meta name="description" content="Avirup's personal library: English and Bengali fiction, and non-fiction.">
+	<meta property="og:title" content="Avirup's Bookshelves">
+	<meta property="og:description" content="A personal library of English and Bengali fiction, and non-fiction.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Serif+Bengali:wght@400;600&display=swap">
+
 	<style>
-	/* width */
-	::-webkit-scrollbar {
-	  width: 10px;
-	}
+		:root {
+			--bg: #fbfaf7;
+			--ink: #1c1b19;
+			--muted: #77736b;
+			--line: #e4e1da;
+			--serif: "Source Serif 4", "Noto Serif Bengali", Georgia, serif;
+		}
 
-	/* Track */
-	::-webkit-scrollbar-track {
-	  background: #f1f1f1; 
-	}
-	 
-	/* Handle */
-	::-webkit-scrollbar-thumb {
-	  background: #888; 
-	}
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg: #161615;
+				--ink: #e8e6e1;
+				--muted: #94908a;
+				--line: #2e2d2a;
+			}
+		}
 
-	/* Handle on hover */
-	::-webkit-scrollbar-thumb:hover {
-	  background: #555; 
-	}
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--ink);
+			font: 400 17px/1.5 var(--serif);
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.wrap {
+			max-width: 1040px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		header { padding: 80px 0 40px; }
+
+		h1 {
+			font-size: 2.4rem;
+			font-weight: 600;
+			letter-spacing: -.01em;
+			line-height: 1.1;
+			margin: 0;
+		}
+
+		.subtitle {
+			margin: 8px 0 0;
+			color: var(--muted);
+			font-style: italic;
+		}
+
+		/* Search and shelf filter */
+		.controls {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 12px 24px;
+			padding-bottom: 12px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.controls input {
+			flex: 1 1 220px;
+			max-width: 320px;
+			font: inherit;
+			font-size: 1rem;
+			color: var(--ink);
+			background: transparent;
+			border: 0;
+			padding: 4px 0;
+			outline: none;
+		}
+
+		.controls input::placeholder { color: var(--muted); }
+
+		.filters {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px 18px;
+		}
+
+		.filters button {
+			font: inherit;
+			font-size: .95rem;
+			color: var(--muted);
+			background: none;
+			border: 0;
+			padding: 0;
+			cursor: pointer;
+		}
+
+		.filters button:hover { color: var(--ink); }
+
+		.filters button[aria-pressed="true"] {
+			color: var(--ink);
+			text-decoration: underline;
+			text-underline-offset: 4px;
+			text-decoration-thickness: 1px;
+		}
+
+		.controls input:focus-visible,
+		.filters button:focus-visible {
+			outline: 1px solid var(--muted);
+			outline-offset: 4px;
+		}
+
+		/* Shelves */
+		main { padding-bottom: 64px; }
+
+		section { padding-top: 48px; }
+		section[hidden] { display: none; }
+
+		h2 {
+			font-size: 1.05rem;
+			font-weight: 600;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+			color: var(--muted);
+			margin: 0 0 22px;
+		}
+
+		.books {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px 40px;
+		}
+
+
+		.books li[hidden] { display: none; }
+
+		.books i {
+			font-style: normal;
+		}
+
+		.books b { font-weight: 400; }
+
+		.books i[lang="bn"] { line-height: 1.6; }
+
+		.books .author {
+			display: block;
+			font-size: .88rem;
+			font-style: italic;
+			color: var(--muted);
+		}
+
+		.empty {
+			padding-top: 48px;
+			color: var(--muted);
+			font-style: italic;
+		}
+
+		.empty[hidden] { display: none; }
+
+		@media (max-width: 900px) {
+			.books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+
+		@media (max-width: 600px) {
+			header { padding: 48px 0 28px; }
+			h1 { font-size: 1.9rem; }
+			.books { grid-template-columns: 1fr; }
+			.controls input { max-width: none; }
+		}
 	</style>
-
-	<!-- Get from Google Analytics -->
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src=""></script> 
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-
-		gtag('config', 'UA-75863369-6');
-	</script>
 </head>
 
 <body>
-	<br>
-	<center>
-		<span style="font-size:36px">Avirup's Bookshelves: Fiction & Non-Fiction</span>
-		
-	</center>
+	<div class="wrap">
+		<header>
+			<h1>Avirup's Bookshelves</h1>
+			<p class="subtitle">Fiction &amp; Non-Fiction</p>
+		</header>
 
-	<hr>
+		<div class="controls">
+			<input id="q" type="search" placeholder="Search titles or authors" aria-label="Search titles or authors" autocomplete="off" spellcheck="false">
+			<div class="filters" role="group" aria-label="Shelf">
+				<button type="button" data-shelf="all" aria-pressed="true">All</button>
+				<button type="button" data-shelf="fiction-english" aria-pressed="false">English</button>
+				<button type="button" data-shelf="fiction-bengali" aria-pressed="false">Bengali</button>
+				<button type="button" data-shelf="non-fiction" aria-pressed="false">Non-Fiction</button>
+			</div>
+		</div>
 
-	<table align=center width=850px>
-		<h1>Fiction English</h1>
-		<tr>
-			<td>
-			<ul type="1">
-				<li><i><b> One Hundred Years of Solitude </b></i> - Gabriel García Márquez</li>
-				<li><i><b> Love in the Time of Cholera </b></i> - Gabriel García Márquez</li>
-				<li><i><b> Autumn of the Patriarch </b></i> - Gabriel García Márquez </li>
-				<li><i><b> Chronicle of a Death Foretold </b></i> - Gabriel García Márquez </li>
-				<li><i><b> No One Writes to the Colonel </b></i> - Gabriel García Márquez </li>
-				<li><i><b> Memories of My Melancholy Whores </b></i> - Gabriel García Márquez </li>
-				<li><i><b> Until August </b></i> - Gabriel García Márquez </li>
-				<li><i><b> Of Love and Other Demons </b></i> - Gabriel García Márquez </li>
-				<li><i><b> Midnight's Children </b></i> - Salman Rushdie </li>
-				<li><i><b> Animal Farm </b></i> - George Orwell </li>
-				<li><i><b> Nineteen Eighty-Four </b></i> - George Orwell </li>
-				<li><i><b> The Complete Sherlock Holmes Collection </b></i> - Arthur Conan Doyle </li>
-				<li><i><b> The God of Small Things </b></i> - Arundhati Roy </li>
-				<li><i><b> The Metamorphosis </b></i> - Franz Kafka </li>
-				<li><i><b> Antigone </b></i> - Sophocles </li>
-				<li><i><b> Oedipus the King </b></i> - Sophocles </li>
-				<li><i><b> Oedipus at Colonus </b></i> - Sophocles </li>
-				<li><i><b> Sea of Poppies </b></i> - Amitav Ghosh </li>
-				<li><i><b> Gone with the Wind </b></i> - Margaret Mitchell </li>
-				<li><i><b> Bitter Fruit </b></i> - Saadat Hasan Manto </li>
-				<li><i><b> Aeneid </b></i> - Virgil </li>
-				<li><i><b> The Old Man and the Sea </b></i> - Ernest Hemingway </li>
-				<li><i><b> For Whom the Bell Tolls </b></i> - Ernest Hemingway </li>
-				<li><i><b> Collection of Short Stories </b></i> - Ernest Hemingway </li>
-				<li><i><b> Kane and Abel </b></i> - Jeffrey Archer </li>
-				<li><i><b> Clifton Chronicles 1 - 7 </b></i> - Jeffrey Archer </li>
-				<li><i><b> The Eleventh Commandment </b></i> - Jeffrey Archer </li>
-				<li><i><b> Collection of Short Stories 1 - 2 </b></i> - Jeffrey Archer </li>
-				<li><i><b> Conundrum </b></i> - Anuj Dhar and Chandrachur Ghose </li>
-				<li><i><b> The Stranger </b></i> - Albert Camus </li>
-				<li><i><b> Lolita </b></i> - Vladimir Nabokov </li>
-				<li><i><b> All Quiet on the Western Front </b></i> - Erich Maria Remarque </li>
-				<li><i><b> A Song of Ice and Fire </b></i> - George R. R. Martin </li>
-				<li><i><b> The Lord of the Rings </b></i> - J. R. R. Tolkien </li>
-				<li><i><b> Complete Works of Oscar Wilde </b></i> - Oscar Wilde </li>
-				<li><i><b> The Little Prince </b></i> - Antoine de Saint-Exupéry </li>
-				<li><i><b> Hamlet </b></i> - William Shakespeare </li>
-				<li><i><b> Macbeth </b></i> - William Shakespeare </li>
-				<li><i><b> Peril at End House </b></i> - Agatha Christie </li>
-				<li><i><b> Taken at the Flood </b></i> - Agatha Christie </li>
-				<li><i><b> Salvation of a Saint </b></i> - 	Keigo Higashino </li>
-				<li><i><b> The Devotion of Suspect X </b></i> - Keigo Higashino </li>
-				<li><i><b> Malice </b></i> - Keigo Higashino </li>
-				<li><i><b> Shiva Trilogy </b></i> - Amish Tripathi </li>
-				<li><i><b> The Rozabal Line </b></i> - Ashwin Sanghi </li>
-				<li><i><b> Chanakya's Chant </b></i> - Ashwin Sanghi </li>
-				<li><i><b> The Krishna Key </b></i> - Ashwin Sanghi </li>
-				<li><i><b> Sialkot Saga </b></i> - Ashwin Sanghi </li>
-				<li><i><b> Keepers Of The Kalachakra </b></i> - Ashwin Sanghi </li>
-				<li><i><b> Private India </b></i> - Ashwin Sanghi, James Patterson </li>
-				<li><i><b> Digital Fortress </b></i> - Dan Brown </li>
-				<li><i><b> Deception Point </b></i> - Dan Brown </li>
-				<li><i><b> Angels & Demons </b></i> - Dan Brown </li>
-				<li><i><b> The Da Vinci Code </b></i> - Dan Brown </li>
-				<li><i><b> The Lost Symbol </b></i> - Dan Brown </li>
-				<li><i><b> Inferno </b></i> - Dan Brown </li>
-				<li><i><b> Origin </b></i> - Dan Brown </li>
-				<li><i><b> The Scarlatti Inheritance </b></i> - Robert Ludlum </li>
-				<li><i><b> Abduction </b></i> - Robin Cook </li>
-				<li><i><b> The Hit </b></i> - David Baldacci </li>
-				<li><i><b> Lost Horizon </b></i> - James Hilton </li>
-				<li><i><b> Around the World in Eighty Days </b></i> - Jules Verne </li>
-				<li><i><b> Journey to the Center of the Earth </b></i> - Jules Verne </li>
-				<li><i><b> Twenty Thousand Leagues Under the Sea </b></i> - Jules Verne </li>
-				<li><i><b> Off on a Comet </b></i> - Jules Verne </li>
-				<li><i><b> The First Men in the Moon </b></i> - H. G. Wells </li>
-				<li><i><b> Malgudi Days </b></i> - R. K. Narayan </li>
-				<li><i><b> Siddhartha </b></i> - Hermann Hesse </li>
-				<li><i><b> The Ones Who Walk Away from Omelas </b></i> - Ursula K. Le Guin </li>
-				<li><i><b> On Earth We're Briefly Gorgeous </b></i> - Ocean Vuong </li>
-				<li><i><b> The Gulag Archipelago </b></i> - Aleksandr Solzhenitsyn </li>
-				<li><i><b> At Night All Blood Is Black </b></i> - David Diop </li>
-				<li><i><b> The Inheritance of Loss </b></i> - Kiran Desai </li>
-				<li><i><b> The Iliad and The Odyssey </b></i> - Homer </li>
-				<li><i><b> The Brothers Karamazov </b></i> - Fyodor Dostoevsky </li>
-				<li><i><b> White Nights </b></i> - Fyodor Dostoevsky </li>
-				<li><i><b> Bobok </b></i> - Fyodor Dostoevsky </li>
-				<li><i><b> The Dream of a Ridiculous Man </b></i> - Fyodor Dostoevsky </li>
-				<li><i><b> Crime and Punishment </b></i> - Fyodor Dostoevsky </li>
-				<li><i><b> The Idiot </b></i> - Fyodor Dostoevsky </li>
-				<li><i><b> An Occurrence at Owl Creek Bridge </b></i> - Ambrose Bierce </li>
-				<li><i><b> The Death of Ivan Ilyich </b></i> - Leo Tolstoy </li>
-				<li><i><b> Three Deaths </b></i> - Leo Tolstoy </li>
-				<li><i><b> Fathers and Sons </b></i> - Ivan Turgenev </li>
-				<li><i><b> The Vegetarian </b></i> - Han Kang </li>
-				<li><i><b> A Farewell to Gabo and Mercedes </b></i> - Rodrigo García </li>
-				<li><i><b> The Library of Babel </b></i> - Jorge Luis Borges </li>
-			</ul>
-				
-			</td>
-		</tr>
-	</table>
-	<table align=center width=850px>
-		<h1>Fiction Bengali</h1>
-		<tr>
-			<td>
-			<ul type="1">
-				<li><i><b> সুকুমার রচনা সমগ্র </b></i> - Sukumar Ray </li>
-				<li><i><b> মহাভারত</b></i> - Kaliprasanna Singha </li>
-				<li><i><b> বিদ্যাসাগর রচনাবলী</b></i> - Ishwar Chandra Vidyasagar </li>
-				<li><i><b> বঙ্কিম রচনাবলী</b></i> - Bankim Chandra Chattopadhyay </li>
-				<li><i><b> প্রথম আলো </b></i> - Sunil Gangopadhyay </li>
-				<li><i><b> সেই সময়</b></i> - Sunil Gangopadhyay </li>
-				<li><i><b> পূর্ব-পশ্চিম</b></i> - Sunil Gangopadhyay </li>
-				<li><i><b> মনের মানুষ</b></i> - Sunil Gangopadhyay </li>
-				<li><i><b> ঘনাদা সমগ্র</b></i> - Premendra Mitra </li>
-				<li><i><b> তেলেনাপোতা আবিষ্কার</b></i> - Premendra Mitra </li>
-				<li><i><b> টেনিদা সমগ্র</b></i> - Narayan Gangopadhyay </li>
-				<li><i><b> ঋজুদা সমগ্র</b></i> - Buddhadeb Guha </li>
-				<li><i><b> বাবলি</b></i> - Buddhadeb Guha </li>
-				<li><i><b> ব্যোমকেশ সমগ্র</b></i> - Sharadindu Bandyopadhyay </li>
-				<li><i><b> ঐতিহাসিক কাহিনী সমগ্র</b></i> - Sharadindu Bandyopadhyay </li>
-				<li><i><b> গল্পসমগ্র</b></i> - Sharadindu Bandyopadhyay </li>
-				<li><i><b>পার্থিব </b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b> মানবজমিন</b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b> দূরবীন</b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b> দ্বিচারিনী</b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b>নিচের লোক উপরের লোক</b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b>বাঁশিওয়ালা</b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b> অদ্ভুতুড়ে সিরিজ</b></i> - Shirshendu Mukhopadhyay </li>
-				<li><i><b> ফেলুদা সমগ্র</b></i> - Satyajit Ray </li>
-				<li><i><b> শঙ্কু সমগ্র</b></i> - Satyajit Ray </li>
-				<li><i><b> গল্প ১০১</b></i> - Satyajit Ray </li>
-				<li><i><b> উপেন্দ্রকিশোর রচনা সমগ্র</b></i> - Upendrakishore Ray Chowdhury </li>
-				<li><i><b> পাতাঝরার মরশুমে</b></i> - Smaranjit Chakraborty </li>
-				<li><i><b> পাল্টা হাওয়া</b></i> - Smaranjit Chakraborty </li>
-				<li><i><b> আলোর গন্ধ</b></i> - Smaranjit Chakraborty </li>
-				<li><i><b> উনিশ কুড়ির প্রেম</b></i> - Smaranjit Chakraborty </li>
-				<li><i><b> জোনাকিদের বাড়ি</b></i> - Smaranjit Chakraborty </li>
-				<li><i><b> অদম্য</b></i> - Smaranjit Chakraborty </li>
-				<li><i><b> প্রথম প্রতিশ্রুতি</b></i> - Ashapurna Devi </li>
-				<li><i><b> সুবর্ণলতা</b></i> - Ashapurna Devi </li>
-				<li><i><b>  বকুলকথা</b></i> - Ashapurna Devi </li>
-				<li><i><b> শিবরাম রচনা সমগ্র</b></i> - Shibram Chakraborty </li>
-				<li><i><b>শ্রেষ্ঠ গল্প</b></i> - Banaful </li>
-				<li><i><b> নীলকণ্ঠ পাখির খোঁজে</b></i> - Atin Bandyopadhyay </li>
-				<li><i><b> মানুষের ঘরবাড়ি</b></i> - Atin Bandyopadhyay </li>
-				<li><i><b> অলৌকিক জলযান</b></i> - Atin Bandyopadhyay </li>
-				<li><i><b> ঈশ্বরের বাগান</b></i> - Atin Bandyopadhyay </li>
-				<li><i><b> কেয়া পাতার নৌকা</b></i> - Prafulla Roy </li>
-				<li><i><b> পথের পাঁচালী</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> আরণ্যক</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> অপরাজিত</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> আদর্শ হিন্দু হোটেল</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> চাঁদের পাহাড়</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> গল্পসংকলন</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> হীরা মাণিক জ্বলে</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> সুন্দরবনের সাত বৎসর</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> গল্পসমগ্র</b></i> - Bibhutibhushan Bandyopadhyay </li>
-				<li><i><b> নবান্ন</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> জবানবন্দী</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> জীয়নকন্যা</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> অবরোধ</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> গোত্রান্তর</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> জননেতা</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> মরাচাঁদ</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> কলঙ্ক</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> জতুগৃহ</b></i> - Bijon Bhattacharya </li>
-				<li><i><b> বিশ্বাসঘাতক</b></i> - Narayan Sanyal </li>
-				<li><i><b> না মানুষের কাহিনী</b></i> - Narayan Sanyal </li>
-				<li><i><b> অজন্তা অপরূপা</b></i> - Narayan Sanyal </li>
-				<li><i><b> পুতুলনাচের ইতিকথা</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> পদ্মানদীর মাঝি</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> অহিংসা</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> হলুদ নদী সবুজ বন</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> চতুষ্কোণ</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> জননী</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> দিবারাত্রির কাব্য</b></i> - Manik Bandopadhyay </li>
-				<li><i><b> মির্জা গালিব</b></i> - Sanchari Sen </li>
-				<li><i><b> ডাকঘর</b></i> - Rabindranath Tagore </li>
-				<li><i><b> অচলায়তন</b></i> - Rabindranath Tagore </li>
-				<li><i><b> রক্তকরবী</b></i> - Rabindranath Tagore </li>
-				<li><i><b> চোখের বালি</b></i> - Rabindranath Tagore </li>
-				<li><i><b> গোরা</b></i> - Rabindranath Tagore </li>
-				<li><i><b> শরৎ রচনা সমগ্র</b></i> - Sarat Chandra Chattopadhyay </li>
-				<li><i><b> দহন</b></i> - Suchitra Bhattacharya </li>
-				<li><i><b> জন অরণ্য</b></i> - Shankar </li>
-				<li><i><b> চৌরঙ্গী</b></i> - Shankar </li>
-				<li><i><b> বানিয়ালুলু</b></i> - Shibabrata Barman </li>
-				<li><i><b> সুরাইয়া</b></i> - Shibabrata Barman </li>
-				<li><i><b> শোধ</b></i> - Shibabrata Barman </li>
-				<li><i><b> দৈবাদিষ্ট</b></i> - Sourav Mukhopadhyay </li>
-				<li><i><b> প্রথম প্রবাহ</b></i> - Sourav Mukhopadhyay </li>
-				<li><i><b> দোজখনামা</b></i> - Rabishankar Bal </li>
-				<li><i><b> তারানাথ তান্ত্রিক</b></i> - Bibhutibhushan Bandyopadhyay & Taradas Bandyopadhyay </li>
-				<li><i><b> পাঞ্চজন্য</b></i> - Gajendra Kumar Mitra </li>
-				<li><i><b>নীল দর্পণ</b></i> - Dinabandhu Mitra </li>
-				<li><i><b>ভোগ</b></i> - Avik Sarkar </li> 
-				<li><i><b>অমৃতানি</b></i> - Tilottama Majumdar </li>
-				<li><i><b>অর্জুন ও চারকন্যা</b></i> - Tilottama Majumdar </li>
-				<li><i><b>চতুষ্পাঠী</b></i> - Swapnamoy Chakraborty </li>
-				<li><i><b>কাস্তে</b></i> - Anita Agnihotri </li>
-				<li><i><b>ভেঙে যাওয়ার পরে</b></i> - Joy Goswami </li>
-				<li><i><b>দাদাভাইদের পাড়া</b></i> - Joy Goswami </li>
-				<li><i><b>সূর্যতামসী</b></i> - Kaushik Majumdar </li>
-				<li><i><b>নীবারসপ্তক</b></i> - Kaushik Majumdar </li>
-				<li><i><b>অগ্নিনিরয়</b></i> - Kaushik Majumdar </li>
-				<li><i><b>শেষ মৃত পাখি</b></i> - Sakyajit Bhattacharya </li>
-				<li><i><b>ইন্দুবালা ভাতের হোটেল</b></i> - Kallol Lahiri </li>
-				<li><i><b>খোয়াবনামা</b></i> - Akhteruzzaman Elias </li>
-			</ul>
-				
-			</td>
-		</tr>
-	</table>
-	<table align=center width=850px>
-		<h1>Non-Fiction</h1>
-		<tr>
-			<td>
-				<ul type="1">
-				<li><i><b> Guns, Germs, and Steel: The Fates of Human Societies</b></i> - Jared Diamond </li>
-				<li><i><b> Collapse: How Societies Choose to Fail or Succeed</b></i> - Jared Diamond </li>
-				<li><i><b> Blueprint: The Evolutionary Origins of a Good Society</b></i> - Nicholas A. Christakis </li>
-				<li><i><b> Sapiens: A Brief History of Humankind</b></i> - Yuval Noah Harari </li>
-				<li><i><b> Homo Deus: A Brief History of Tomorrow</b></i> - Yuval Noah Harari </li>
-				<li><i><b> Dongri to Dubai: Six Decades of the Mumbai Mafia </b></i> - Hussain Zaidi </li>
-				<li><i><b> One, Two, Three … Infinity</b></i> - George Gamow </li>
-				<li><i><b> The Road to Reality</b></i> - Roger Penrose </li>
-				<li><i><b> A Brief History of Time</b></i> - Stephen Hawking </li>
-				<li><i><b>  মহাবিশ্বে মহাকাশে </b></i>- Gouriprasad Ghosh </li>
-				<li><i><b> Chaos </b></i> - James Gleick </li>
-				<li><i><b> Infinity: Beyond the Beyond the Beyond </b></i> - Lillian Rosanoff Lieber </li>
-				<li><i><b> Perfect Rigour: A Genius and the Mathematical Breakthrough of a Lifetime </b></i> - Masha Gessen </li>
+		<main>
+			<section id="fiction-english">
+				<h2>Fiction — English</h2>
+				<ul class="books">
+					<li><i><b> One Hundred Years of Solitude </b></i> - Gabriel García Márquez</li>
+					<li><i><b> Love in the Time of Cholera </b></i> - Gabriel García Márquez</li>
+					<li><i><b> Autumn of the Patriarch </b></i> - Gabriel García Márquez </li>
+					<li><i><b> Chronicle of a Death Foretold </b></i> - Gabriel García Márquez </li>
+					<li><i><b> No One Writes to the Colonel </b></i> - Gabriel García Márquez </li>
+					<li><i><b> Memories of My Melancholy Whores </b></i> - Gabriel García Márquez </li>
+					<li><i><b> Until August </b></i> - Gabriel García Márquez </li>
+					<li><i><b> Of Love and Other Demons </b></i> - Gabriel García Márquez </li>
+					<li><i><b> Midnight's Children </b></i> - Salman Rushdie </li>
+					<li><i><b> Animal Farm </b></i> - George Orwell </li>
+					<li><i><b> Nineteen Eighty-Four </b></i> - George Orwell </li>
+					<li><i><b> The Complete Sherlock Holmes Collection </b></i> - Arthur Conan Doyle </li>
+					<li><i><b> The God of Small Things </b></i> - Arundhati Roy </li>
+					<li><i><b> The Metamorphosis </b></i> - Franz Kafka </li>
+					<li><i><b> Antigone </b></i> - Sophocles </li>
+					<li><i><b> Oedipus the King </b></i> - Sophocles </li>
+					<li><i><b> Oedipus at Colonus </b></i> - Sophocles </li>
+					<li><i><b> Sea of Poppies </b></i> - Amitav Ghosh </li>
+					<li><i><b> Gone with the Wind </b></i> - Margaret Mitchell </li>
+					<li><i><b> Bitter Fruit </b></i> - Saadat Hasan Manto </li>
+					<li><i><b> Aeneid </b></i> - Virgil </li>
+					<li><i><b> The Old Man and the Sea </b></i> - Ernest Hemingway </li>
+					<li><i><b> For Whom the Bell Tolls </b></i> - Ernest Hemingway </li>
+					<li><i><b> Collection of Short Stories </b></i> - Ernest Hemingway </li>
+					<li><i><b> Kane and Abel </b></i> - Jeffrey Archer </li>
+					<li><i><b> Clifton Chronicles 1 - 7 </b></i> - Jeffrey Archer </li>
+					<li><i><b> The Eleventh Commandment </b></i> - Jeffrey Archer </li>
+					<li><i><b> Collection of Short Stories 1 - 2 </b></i> - Jeffrey Archer </li>
+					<li><i><b> Conundrum </b></i> - Anuj Dhar and Chandrachur Ghose </li>
+					<li><i><b> The Stranger </b></i> - Albert Camus </li>
+					<li><i><b> Lolita </b></i> - Vladimir Nabokov </li>
+					<li><i><b> All Quiet on the Western Front </b></i> - Erich Maria Remarque </li>
+					<li><i><b> A Song of Ice and Fire </b></i> - George R. R. Martin </li>
+					<li><i><b> The Lord of the Rings </b></i> - J. R. R. Tolkien </li>
+					<li><i><b> Complete Works of Oscar Wilde </b></i> - Oscar Wilde </li>
+					<li><i><b> The Little Prince </b></i> - Antoine de Saint-Exupéry </li>
+					<li><i><b> Hamlet </b></i> - William Shakespeare </li>
+					<li><i><b> Macbeth </b></i> - William Shakespeare </li>
+					<li><i><b> Peril at End House </b></i> - Agatha Christie </li>
+					<li><i><b> Taken at the Flood </b></i> - Agatha Christie </li>
+					<li><i><b> Salvation of a Saint </b></i> - 	Keigo Higashino </li>
+					<li><i><b> The Devotion of Suspect X </b></i> - Keigo Higashino </li>
+					<li><i><b> Malice </b></i> - Keigo Higashino </li>
+					<li><i><b> Shiva Trilogy </b></i> - Amish Tripathi </li>
+					<li><i><b> The Rozabal Line </b></i> - Ashwin Sanghi </li>
+					<li><i><b> Chanakya's Chant </b></i> - Ashwin Sanghi </li>
+					<li><i><b> The Krishna Key </b></i> - Ashwin Sanghi </li>
+					<li><i><b> Sialkot Saga </b></i> - Ashwin Sanghi </li>
+					<li><i><b> Keepers Of The Kalachakra </b></i> - Ashwin Sanghi </li>
+					<li><i><b> Private India </b></i> - Ashwin Sanghi, James Patterson </li>
+					<li><i><b> Digital Fortress </b></i> - Dan Brown </li>
+					<li><i><b> Deception Point </b></i> - Dan Brown </li>
+					<li><i><b> Angels & Demons </b></i> - Dan Brown </li>
+					<li><i><b> The Da Vinci Code </b></i> - Dan Brown </li>
+					<li><i><b> The Lost Symbol </b></i> - Dan Brown </li>
+					<li><i><b> Inferno </b></i> - Dan Brown </li>
+					<li><i><b> Origin </b></i> - Dan Brown </li>
+					<li><i><b> The Scarlatti Inheritance </b></i> - Robert Ludlum </li>
+					<li><i><b> Abduction </b></i> - Robin Cook </li>
+					<li><i><b> The Hit </b></i> - David Baldacci </li>
+					<li><i><b> Lost Horizon </b></i> - James Hilton </li>
+					<li><i><b> Around the World in Eighty Days </b></i> - Jules Verne </li>
+					<li><i><b> Journey to the Center of the Earth </b></i> - Jules Verne </li>
+					<li><i><b> Twenty Thousand Leagues Under the Sea </b></i> - Jules Verne </li>
+					<li><i><b> Off on a Comet </b></i> - Jules Verne </li>
+					<li><i><b> The First Men in the Moon </b></i> - H. G. Wells </li>
+					<li><i><b> Malgudi Days </b></i> - R. K. Narayan </li>
+					<li><i><b> Siddhartha </b></i> - Hermann Hesse </li>
+					<li><i><b> The Ones Who Walk Away from Omelas </b></i> - Ursula K. Le Guin </li>
+					<li><i><b> On Earth We're Briefly Gorgeous </b></i> - Ocean Vuong </li>
+					<li><i><b> The Gulag Archipelago </b></i> - Aleksandr Solzhenitsyn </li>
+					<li><i><b> At Night All Blood Is Black </b></i> - David Diop </li>
+					<li><i><b> The Inheritance of Loss </b></i> - Kiran Desai </li>
+					<li><i><b> The Iliad and The Odyssey </b></i> - Homer </li>
+					<li><i><b> The Brothers Karamazov </b></i> - Fyodor Dostoevsky </li>
+					<li><i><b> White Nights </b></i> - Fyodor Dostoevsky </li>
+					<li><i><b> Bobok </b></i> - Fyodor Dostoevsky </li>
+					<li><i><b> The Dream of a Ridiculous Man </b></i> - Fyodor Dostoevsky </li>
+					<li><i><b> Crime and Punishment </b></i> - Fyodor Dostoevsky </li>
+					<li><i><b> The Idiot </b></i> - Fyodor Dostoevsky </li>
+					<li><i><b> An Occurrence at Owl Creek Bridge </b></i> - Ambrose Bierce </li>
+					<li><i><b> The Death of Ivan Ilyich </b></i> - Leo Tolstoy </li>
+					<li><i><b> Three Deaths </b></i> - Leo Tolstoy </li>
+					<li><i><b> Fathers and Sons </b></i> - Ivan Turgenev </li>
+					<li><i><b> The Vegetarian </b></i> - Han Kang </li>
+					<li><i><b> A Farewell to Gabo and Mercedes </b></i> - Rodrigo García </li>
+					<li><i><b> The Library of Babel </b></i> - Jorge Luis Borges </li>
 				</ul>
-			</td>
-		</tr>
-	</table>
+			</section>
 
-<br>
+			<section id="fiction-bengali">
+				<h2>Fiction — Bengali</h2>
+				<ul class="books">
+					<li><i><b> সুকুমার রচনা সমগ্র </b></i> - Sukumar Ray </li>
+					<li><i><b> মহাভারত</b></i> - Kaliprasanna Singha </li>
+					<li><i><b> বিদ্যাসাগর রচনাবলী</b></i> - Ishwar Chandra Vidyasagar </li>
+					<li><i><b> বঙ্কিম রচনাবলী</b></i> - Bankim Chandra Chattopadhyay </li>
+					<li><i><b> প্রথম আলো </b></i> - Sunil Gangopadhyay </li>
+					<li><i><b> সেই সময়</b></i> - Sunil Gangopadhyay </li>
+					<li><i><b> পূর্ব-পশ্চিম</b></i> - Sunil Gangopadhyay </li>
+					<li><i><b> মনের মানুষ</b></i> - Sunil Gangopadhyay </li>
+					<li><i><b> ঘনাদা সমগ্র</b></i> - Premendra Mitra </li>
+					<li><i><b> তেলেনাপোতা আবিষ্কার</b></i> - Premendra Mitra </li>
+					<li><i><b> টেনিদা সমগ্র</b></i> - Narayan Gangopadhyay </li>
+					<li><i><b> ঋজুদা সমগ্র</b></i> - Buddhadeb Guha </li>
+					<li><i><b> বাবলি</b></i> - Buddhadeb Guha </li>
+					<li><i><b> ব্যোমকেশ সমগ্র</b></i> - Sharadindu Bandyopadhyay </li>
+					<li><i><b> ঐতিহাসিক কাহিনী সমগ্র</b></i> - Sharadindu Bandyopadhyay </li>
+					<li><i><b> গল্পসমগ্র</b></i> - Sharadindu Bandyopadhyay </li>
+					<li><i><b>পার্থিব </b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b> মানবজমিন</b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b> দূরবীন</b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b> দ্বিচারিনী</b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b>নিচের লোক উপরের লোক</b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b>বাঁশিওয়ালা</b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b> অদ্ভুতুড়ে সিরিজ</b></i> - Shirshendu Mukhopadhyay </li>
+					<li><i><b> ফেলুদা সমগ্র</b></i> - Satyajit Ray </li>
+					<li><i><b> শঙ্কু সমগ্র</b></i> - Satyajit Ray </li>
+					<li><i><b> গল্প ১০১</b></i> - Satyajit Ray </li>
+					<li><i><b> উপেন্দ্রকিশোর রচনা সমগ্র</b></i> - Upendrakishore Ray Chowdhury </li>
+					<li><i><b> পাতাঝরার মরশুমে</b></i> - Smaranjit Chakraborty </li>
+					<li><i><b> পাল্টা হাওয়া</b></i> - Smaranjit Chakraborty </li>
+					<li><i><b> আলোর গন্ধ</b></i> - Smaranjit Chakraborty </li>
+					<li><i><b> উনিশ কুড়ির প্রেম</b></i> - Smaranjit Chakraborty </li>
+					<li><i><b> জোনাকিদের বাড়ি</b></i> - Smaranjit Chakraborty </li>
+					<li><i><b> অদম্য</b></i> - Smaranjit Chakraborty </li>
+					<li><i><b> প্রথম প্রতিশ্রুতি</b></i> - Ashapurna Devi </li>
+					<li><i><b> সুবর্ণলতা</b></i> - Ashapurna Devi </li>
+					<li><i><b>  বকুলকথা</b></i> - Ashapurna Devi </li>
+					<li><i><b> শিবরাম রচনা সমগ্র</b></i> - Shibram Chakraborty </li>
+					<li><i><b>শ্রেষ্ঠ গল্প</b></i> - Banaful </li>
+					<li><i><b> নীলকণ্ঠ পাখির খোঁজে</b></i> - Atin Bandyopadhyay </li>
+					<li><i><b> মানুষের ঘরবাড়ি</b></i> - Atin Bandyopadhyay </li>
+					<li><i><b> অলৌকিক জলযান</b></i> - Atin Bandyopadhyay </li>
+					<li><i><b> ঈশ্বরের বাগান</b></i> - Atin Bandyopadhyay </li>
+					<li><i><b> কেয়া পাতার নৌকা</b></i> - Prafulla Roy </li>
+					<li><i><b> পথের পাঁচালী</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> আরণ্যক</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> অপরাজিত</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> আদর্শ হিন্দু হোটেল</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> চাঁদের পাহাড়</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> গল্পসংকলন</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> হীরা মাণিক জ্বলে</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> সুন্দরবনের সাত বৎসর</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> গল্পসমগ্র</b></i> - Bibhutibhushan Bandyopadhyay </li>
+					<li><i><b> নবান্ন</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> জবানবন্দী</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> জীয়নকন্যা</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> অবরোধ</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> গোত্রান্তর</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> জননেতা</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> মরাচাঁদ</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> কলঙ্ক</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> জতুগৃহ</b></i> - Bijon Bhattacharya </li>
+					<li><i><b> বিশ্বাসঘাতক</b></i> - Narayan Sanyal </li>
+					<li><i><b> না মানুষের কাহিনী</b></i> - Narayan Sanyal </li>
+					<li><i><b> অজন্তা অপরূপা</b></i> - Narayan Sanyal </li>
+					<li><i><b> পুতুলনাচের ইতিকথা</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> পদ্মানদীর মাঝি</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> অহিংসা</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> হলুদ নদী সবুজ বন</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> চতুষ্কোণ</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> জননী</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> দিবারাত্রির কাব্য</b></i> - Manik Bandopadhyay </li>
+					<li><i><b> মির্জা গালিব</b></i> - Sanchari Sen </li>
+					<li><i><b> ডাকঘর</b></i> - Rabindranath Tagore </li>
+					<li><i><b> অচলায়তন</b></i> - Rabindranath Tagore </li>
+					<li><i><b> রক্তকরবী</b></i> - Rabindranath Tagore </li>
+					<li><i><b> চোখের বালি</b></i> - Rabindranath Tagore </li>
+					<li><i><b> গোরা</b></i> - Rabindranath Tagore </li>
+					<li><i><b> শরৎ রচনা সমগ্র</b></i> - Sarat Chandra Chattopadhyay </li>
+					<li><i><b> দহন</b></i> - Suchitra Bhattacharya </li>
+					<li><i><b> জন অরণ্য</b></i> - Shankar </li>
+					<li><i><b> চৌরঙ্গী</b></i> - Shankar </li>
+					<li><i><b> বানিয়ালুলু</b></i> - Shibabrata Barman </li>
+					<li><i><b> সুরাইয়া</b></i> - Shibabrata Barman </li>
+					<li><i><b> শোধ</b></i> - Shibabrata Barman </li>
+					<li><i><b> দৈবাদিষ্ট</b></i> - Sourav Mukhopadhyay </li>
+					<li><i><b> প্রথম প্রবাহ</b></i> - Sourav Mukhopadhyay </li>
+					<li><i><b> দোজখনামা</b></i> - Rabishankar Bal </li>
+					<li><i><b> তারানাথ তান্ত্রিক</b></i> - Bibhutibhushan Bandyopadhyay & Taradas Bandyopadhyay </li>
+					<li><i><b> পাঞ্চজন্য</b></i> - Gajendra Kumar Mitra </li>
+					<li><i><b>নীল দর্পণ</b></i> - Dinabandhu Mitra </li>
+					<li><i><b>ভোগ</b></i> - Avik Sarkar </li>
+					<li><i><b>অমৃতানি</b></i> - Tilottama Majumdar </li>
+					<li><i><b>অর্জুন ও চারকন্যা</b></i> - Tilottama Majumdar </li>
+					<li><i><b>চতুষ্পাঠী</b></i> - Swapnamoy Chakraborty </li>
+					<li><i><b>কাস্তে</b></i> - Anita Agnihotri </li>
+					<li><i><b>ভেঙে যাওয়ার পরে</b></i> - Joy Goswami </li>
+					<li><i><b>দাদাভাইদের পাড়া</b></i> - Joy Goswami </li>
+					<li><i><b>সূর্যতামসী</b></i> - Kaushik Majumdar </li>
+					<li><i><b>নীবারসপ্তক</b></i> - Kaushik Majumdar </li>
+					<li><i><b>অগ্নিনিরয়</b></i> - Kaushik Majumdar </li>
+					<li><i><b>শেষ মৃত পাখি</b></i> - Sakyajit Bhattacharya </li>
+					<li><i><b>ইন্দুবালা ভাতের হোটেল</b></i> - Kallol Lahiri </li>
+					<li><i><b>খোয়াবনামা</b></i> - Akhteruzzaman Elias </li>
+				</ul>
+			</section>
+
+			<section id="non-fiction">
+				<h2>Non-Fiction</h2>
+				<ul class="books">
+					<li><i><b> Guns, Germs, and Steel: The Fates of Human Societies</b></i> - Jared Diamond </li>
+					<li><i><b> Collapse: How Societies Choose to Fail or Succeed</b></i> - Jared Diamond </li>
+					<li><i><b> Blueprint: The Evolutionary Origins of a Good Society</b></i> - Nicholas A. Christakis </li>
+					<li><i><b> Sapiens: A Brief History of Humankind</b></i> - Yuval Noah Harari </li>
+					<li><i><b> Homo Deus: A Brief History of Tomorrow</b></i> - Yuval Noah Harari </li>
+					<li><i><b> Dongri to Dubai: Six Decades of the Mumbai Mafia </b></i> - Hussain Zaidi </li>
+					<li><i><b> One, Two, Three … Infinity</b></i> - George Gamow </li>
+					<li><i><b> The Road to Reality</b></i> - Roger Penrose </li>
+					<li><i><b> A Brief History of Time</b></i> - Stephen Hawking </li>
+					<li><i><b>  মহাবিশ্বে মহাকাশে </b></i>- Gouriprasad Ghosh </li>
+					<li><i><b> Chaos </b></i> - James Gleick </li>
+					<li><i><b> Infinity: Beyond the Beyond the Beyond </b></i> - Lillian Rosanoff Lieber </li>
+					<li><i><b> Perfect Rigour: A Genius and the Mathematical Breakthrough of a Lifetime </b></i> - Masha Gessen </li>
+				</ul>
+			</section>
+
+			<p class="empty" hidden>No books match your search.</p>
+		</main>
+	</div>
+
+	<script>
+	(() => {
+		const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+		const books = [];
+
+		// Split each "<li><i><b>Title</b></i> - Author</li>" into a title and an author line.
+		for (const li of document.querySelectorAll(".books > li")) {
+			const b = li.querySelector("b");
+			const title = b.textContent.replace(/\s+/g, " ").trim();
+			b.textContent = title;
+
+			let author = "";
+			for (let n = li.querySelector("i").nextSibling; n; ) {
+				const next = n.nextSibling;
+				author += n.textContent;
+				n.remove();
+				n = next;
+			}
+			author = author.replace(/^\s*[-–—]\s*/, "").replace(/\s+/g, " ").trim();
+
+			const span = document.createElement("span");
+			span.className = "author";
+			span.textContent = author;
+			li.append(span);
+
+			if (/[ঀ-৿]/.test(title)) li.querySelector("i").lang = "bn";
+			books.push({ li, section: li.closest("section"), key: fold(title + " " + author) });
+		}
+
+		const input = document.getElementById("q");
+		const buttons = [...document.querySelectorAll(".filters button")];
+		const sections = [...document.querySelectorAll("main section")];
+		const empty = document.querySelector(".empty");
+		let shelf = "all";
+
+		const apply = () => {
+			const q = fold(input.value.trim().replace(/\s+/g, " "));
+			const visible = new Set();
+			for (const b of books) {
+				const ok = (shelf === "all" || b.section.id === shelf) && (!q || b.key.includes(q));
+				b.li.hidden = !ok;
+				if (ok) visible.add(b.section);
+			}
+			for (const s of sections) s.hidden = !visible.has(s);
+			empty.hidden = visible.size > 0;
+		};
+
+		input.addEventListener("input", apply);
+		input.addEventListener("keydown", (e) => {
+			if (e.key === "Escape") { input.value = ""; apply(); }
+		});
+		buttons.forEach((btn) => btn.addEventListener("click", () => {
+			shelf = btn.dataset.shelf;
+			buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+			apply();
+		}));
+	})();
+	</script>
 </body>
 </html>
-
