@@ -21,7 +21,7 @@ Almost every commit adds one or a few books to the list.
 
 ## Design
 
-The page follows the look of the owner's main site, https://avirupmandal.github.io/. The live site is served from the same domain, at `/general-books/`. The colour variables in `:root` and the dark palette, the fonts (Inter for text, Newsreader for headings and titles), the masthead, the `h2`-with-hairline style and the theme toggle are all copied from that site's `assets/css/main.css`. When the main site's style changes, match it here.
+The page follows the look of the owner's main site, https://avirupmandal.github.io/. The live site is served from the same domain, at `/general-books/`. The dark palette, the text and accent colours, the fonts (Inter for text, Newsreader for headings and titles), the `h2`-with-hairline style and the theme toggle are all copied from that site's `assets/css/main.css`. When the main site's style changes, match it here. There are deliberate differences: the owner chose a pure white light background (`#ffffff`, with neutral `#e8e8eb` rules) instead of the main site's cream, and there's no masthead or nav bar. The theme toggle sits beside the page title.
 
 The theme toggle uses the same `localStorage` key (`"theme"`) and `data-theme` attribute as the main site, so a choice made on one carries over to the other. Without a saved choice, the page follows `prefers-color-scheme`.
 
